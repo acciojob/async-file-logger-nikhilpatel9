@@ -15,7 +15,7 @@ async function readAndLogFiles(paths) {
   try {
     // Read all 5 files from the local file system concurrently
     const contents = await Promise.all(
-      paths.map(path => fs.readFile(path, 'utf8'))
+      paths.map(path => fetch(path))
     );
 
     // Log each file's content to the console
@@ -28,5 +28,5 @@ async function readAndLogFiles(paths) {
   }
 }
 
-readAndLogFiles(filePaths);
+readAndLogFiles(fileNames);
 
